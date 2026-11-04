@@ -131,111 +131,6 @@
   }
   }
 
-  // Route decorative cursors only through empty space, including the whole path.
-  if (document.body.classList.contains('page-taste')) {
-    const cursorLayer = document.createElement('div');
-    cursorLayer.className = 'drifting-cursors';
-    cursorLayer.setAttribute('aria-hidden', 'true');
-    document.body.append(cursorLayer);
-    const between = (a,b) => a + Math.random() * (b-a);
-    const sprites = Array.from({length:3},(_,i) => {
-      const el=document.createElement('span');
-      el.className='aero-cursor cursor-'+i;el.style.opacity='0';cursorLayer.append(el);
-      return {el,x:null,y:null,from:null,to:null,elapsed:0,duration:1,angle:i%2?12:-10};
-    });
-    const protectedElements=[...document.querySelectorAll('.site-header, #navigation, .taste-copy, .taste-art, .mini-browser, .site-footer')];
-    let zones=[], freePoints=[], width=0, height=0, dirty=true, lastGeometry=0;
-    let cursorFrame=0, previousCursor=0;
-    function pointIsClear(p) {
-      return p.x>=20 && p.x<=width-20 && p.y>=24 && p.y<=height-24 &&
-        zones.every(r=>p.x<r.left || p.x>r.right || p.y<r.top || p.y>r.bottom);
-    }
-    function segmentIsClear(a,b) {
-      if(!pointIsClear(a)||!pointIsClear(b))return false;
-      return zones.every(r=>{
-        let enter=0,exit=1;
-        for(const [axis,min,max] of [['x',r.left,r.right],['y',r.top,r.bottom]]){
-          const delta=b[axis]-a[axis];
-          if(Math.abs(delta)<.0001){if(a[axis]<min||a[axis]>max)return true;}
-          else {
-            const t1=(min-a[axis])/delta,t2=(max-a[axis])/delta;
-            enter=Math.max(enter,Math.min(t1,t2));exit=Math.min(exit,Math.max(t1,t2));
-            if(enter>exit)return true;
-          }
-        }
-        return false;
-      });
-    }
-    function readZones(stamp) {
-      width=window.innerWidth;height=window.innerHeight;
-      // Padding includes the cursor's full size and room for the floating artwork.
-      zones=protectedElements.map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0)
-        .map(r=>({left:r.left-26,right:r.right+26,top:r.top-28,bottom:r.bottom+28}));
-      freePoints=[];
-      for(let y=26;y<height-24;y+=32)for(let x=22;x<width-20;x+=32){
-        const point={x,y};if(pointIsClear(point))freePoints.push(point);
-      }
-      dirty=false;lastGeometry=stamp;
-    }
-    function chooseStart(sprite) {
-      const available=freePoints.filter(p=>sprites.every(other=>other===sprite||other.x===null||Math.hypot(p.x-other.x,p.y-other.y)>75));
-      if(!available.length){sprite.el.style.opacity='0';sprite.el.style.visibility='hidden';sprite.x=null;return false;}
-      const p=available[Math.floor(Math.random()*available.length)];
-      sprite.x=p.x;sprite.y=p.y;sprite.to={...p};sprite.from={...p};sprite.elapsed=100;
-      return true;
-    }
-    function chooseTarget(sprite) {
-      const current={x:sprite.x,y:sprite.y};
-      for(let attempt=0;attempt<60;attempt++){
-        const angle=between(0,Math.PI*2),distance=between(35,210);
-        const target={x:current.x+Math.cos(angle)*distance,y:current.y+Math.sin(angle)*distance};
-        if(segmentIsClear(current,target)){
-          sprite.from=current;sprite.to=target;sprite.elapsed=0;sprite.duration=between(6,10)+distance/50;
-          return;
-        }
-      }
-      sprite.from=current;sprite.to=current;sprite.elapsed=0;sprite.duration=2;
-    }
-    function tickCursors(stamp) {
-      cursorFrame=0;
-      if(disposed||paused||document.hidden){previousCursor=0;return;}
-      if(!previousCursor||stamp-previousCursor>=1000/30){
-        const dt=previousCursor?Math.min((stamp-previousCursor)/1000,.08):0;
-        previousCursor=stamp;
-        if(dirty||stamp-lastGeometry>250)readZones(stamp);
-        for(const sprite of sprites){
-          if(sprite.x!==null&&!pointIsClear({x:sprite.x,y:sprite.y})){sprite.el.style.opacity='0';sprite.el.style.visibility='hidden';sprite.x=null;}
-          if(sprite.x===null&&!chooseStart(sprite))continue;
-          const current={x:sprite.x,y:sprite.y};
-          if(sprite.elapsed>=sprite.duration||!segmentIsClear(current,sprite.to))chooseTarget(sprite);
-          sprite.elapsed+=dt;
-          const t=Math.min(1,sprite.elapsed/sprite.duration),ease=t*t*(3-2*t);
-          const next={x:sprite.from.x+(sprite.to.x-sprite.from.x)*ease,y:sprite.from.y+(sprite.to.y-sprite.from.y)*ease};
-          if(!segmentIsClear(current,next)){sprite.elapsed=sprite.duration;continue;}
-          sprite.x=next.x;sprite.y=next.y;
-          sprite.el.style.transform=`translate3d(${next.x-15}px,${next.y-18}px,0) rotate(${sprite.angle}deg)`;
-          sprite.el.style.visibility='visible';
-          sprite.el.style.opacity='.7';
-        }
-        cursorLayer.style.opacity='1';
-      }
-      cursorFrame=requestAnimationFrame(tickCursors);
-    }
-    function invalidateZones(){dirty=true;cursorLayer.style.opacity='0';}
-    function runCursors(){
-      if(cursorFrame)cancelAnimationFrame(cursorFrame);
-      cursorFrame=0;previousCursor=0;dirty=true;cursorLayer.style.opacity='0';
-      if(!disposed&&!paused&&!document.hidden)cursorFrame=requestAnimationFrame(tickCursors);
-    }
-    const cursorResize=new ResizeObserver(invalidateZones);
-    protectedElements.forEach(el=>cursorResize.observe(el));
-    listen(window,'resize',invalidateZones);listen(window,'scroll',invalidateZones);
-    listen(document,'visibilitychange',runCursors);
-    listeners.push(runCursors);
-    disposers.push(()=>{cursorResize.disconnect();if(cursorFrame)cancelAnimationFrame(cursorFrame);cursorLayer.remove();});
-    runCursors();
-  }
-
   const canvas = document.getElementById('tree-energy');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -377,3 +272,4 @@
   window.BegumSite = { mount, unmount: () => currentCleanup() };
   mount();
 })();
+

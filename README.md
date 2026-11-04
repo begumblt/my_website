@@ -1,6 +1,6 @@
 # Begüm Balat — personal website
 
-Static personal website with five pages, animated water, an interactive fig tree, and CV and research-paper downloads.
+Static personal website with four pages, animated water, an interactive fig tree, and CV and research-paper downloads.
 
 ## Publish with GitHub Pages
 
@@ -20,10 +20,11 @@ No package installation or build is needed. The `.nojekyll` file keeps the websi
 - `goals.html`: current goals
 - `fig-tree.html`: the Fig Tree Project
 - `style.css`: appearance and responsive layouts
-- `app.js`: water, cursor and tree animations, menu and motion toggle
+- `app.js`: water and tree animations, menu and motion toggle
 - `assets/`: artwork and icons used by the live website
 - `Begum_Balat_CV.pdf`: downloadable CV
 - `papers/GPU_Performance_Prediction_Begum_Balat.pdf`: final seminar paper
 
-For local preview, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`. Substack and Spotify embeds require an internet connection.
+For local preview, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`.
+
 
