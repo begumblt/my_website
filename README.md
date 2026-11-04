@@ -18,7 +18,6 @@ No package installation or build is needed. The `.nojekyll` file keeps the websi
 - `index.html`: homepage and profile links
 - `work.html`: MAISSI, research, work experience and community
 - `goals.html`: current goals
-- `taste.html`: writing and music
 - `fig-tree.html`: the Fig Tree Project
 - `style.css`: appearance and responsive layouts
 - `app.js`: water, cursor and tree animations, menu and motion toggle
