@@ -78,6 +78,7 @@ img { display: block; max-width: 100%; }
 .button:hover { background: var(--accent); border-color: var(--accent); color: white; }
 .text-link, .links a { font-size: 1rem; font-weight: 500; text-decoration-color: #9e97b5; }
 
+.ocean-figure { min-width: 0; }
 .ocean {
   position: relative;
   isolation: isolate;
@@ -86,7 +87,7 @@ img { display: block; max-width: 100%; }
   aspect-ratio: 1.42;
   min-height: 12rem;
 }
-.ocean-paint, .ocean-paint img, .ocean-paint canvas, .ocean-note, .ocean-note summary {
+.ocean-paint, .ocean-paint img, .ocean-paint canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -104,52 +105,33 @@ img { display: block; max-width: 100%; }
     linear-gradient(to right, var(--paper), transparent 16%, transparent 90%, var(--paper)),
     linear-gradient(to bottom, var(--paper), transparent 17%, transparent 78%, var(--paper));
 }
-.ocean-note summary {
-  z-index: 1;
-  cursor: pointer;
-  list-style: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.ocean-note summary::-webkit-details-marker { display: none; }
-.ocean-note summary:focus-visible { outline: none; }
-.ocean-note summary:focus-visible .note-label { outline: 2px solid var(--accent); outline-offset: 2px; }
-.note-label, #motion {
+#motion {
   position: absolute;
   bottom: 0;
-  display: inline-flex;
-  align-items: center;
+  right: 3%;
   min-height: 2.75rem;
   padding: .3rem .6rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
   font: 500 .875rem/1.3 var(--sans);
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: #9e97b5;
   text-underline-offset: .24em;
 }
-.note-label { left: 3%; }
-#motion { z-index: 2; right: 3%; cursor: pointer; border: 0; background: transparent; }
-.ocean-note [data-open], .ocean-note[open] [data-closed] { display: none; }
-.ocean-note[open] [data-open] { display: inline-flex; }
-.ocean-note summary:hover .note-label, #motion:hover { color: var(--accent); text-decoration-color: currentColor; }
-.ocean-note[open]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, #f9f9fcdc 10%, #f9f9fc9c 45%, transparent 73%);
-}
-.ocean-words {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 82%;
-  max-width: 13ch;
+#motion:hover { color: var(--accent); text-decoration-color: currentColor; }
+.ocean-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .25rem .65rem;
+  margin-top: .6rem;
   text-align: center;
-  text-wrap: balance;
-  font: italic 400 clamp(2.4rem, 3.9vw, 4rem)/1.02 var(--serif);
-  color: var(--ink);
-  pointer-events: none;
 }
+.ocean-caption .quote { font: italic 400 clamp(1.45rem, 2vw, 1.8rem)/1.2 var(--serif); }
+.ocean-caption .credit { font: 500 .8125rem/1.4 var(--sans); letter-spacing: .075em; color: var(--muted); }
 
 .current-band { padding: clamp(2.45rem, 4vw, 4.5rem) 0 clamp(3rem, 5vw, 5.5rem); background: var(--panel); border-block: 1px solid var(--line); }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; margin-bottom: 1.6rem; }
