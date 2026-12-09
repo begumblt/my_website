@@ -78,7 +78,7 @@ img { display: block; max-width: 100%; }
 .button:hover { background: var(--accent); border-color: var(--accent); color: white; }
 .text-link, .links a { font-size: 1rem; font-weight: 500; text-decoration-color: #9e97b5; }
 
-.ocean-figure { min-width: 0; }
+.ocean-figure { position: relative; min-width: 0; container-type: inline-size; }
 .ocean {
   position: relative;
   isolation: isolate;
@@ -107,7 +107,7 @@ img { display: block; max-width: 100%; }
 }
 #motion {
   position: absolute;
-  bottom: 0;
+  top: 0;
   right: 3%;
   min-height: 2.75rem;
   padding: .3rem .6rem;
@@ -122,16 +122,25 @@ img { display: block; max-width: 100%; }
 }
 #motion:hover { color: var(--accent); text-decoration-color: currentColor; }
 .ocean-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: .25rem .65rem;
-  margin-top: .6rem;
+  position: absolute;
+  inset-inline: 3%;
+  top: 67%;
+  transform: translateY(-50%);
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  color: #24253f;
   text-align: center;
+  text-shadow: 0 1px 5px #fff, 0 0 12px #fff;
 }
-.ocean-caption .quote { font: italic 400 clamp(1.45rem, 2vw, 1.8rem)/1.2 var(--serif); }
-.ocean-caption .credit { font: 500 .8125rem/1.4 var(--sans); letter-spacing: .075em; color: var(--muted); }
+.ocean-caption .quote {
+  font: italic 400 clamp(1.5rem, 8.1cqi, 3rem)/1.08 var(--serif);
+  text-wrap: balance;
+}
+.ocean-caption .credit {
+  font: 550 .8125rem/1.35 var(--sans);
+  letter-spacing: .12em;
+}
 
 .current-band { padding: clamp(2.45rem, 4vw, 4.5rem) 0 clamp(3rem, 5vw, 5.5rem); background: var(--panel); border-block: 1px solid var(--line); }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; margin-bottom: 1.6rem; }
