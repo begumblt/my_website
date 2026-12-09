@@ -40,16 +40,20 @@
           <a class="text-link" href="mailto:begum.balat@tum.de">Get in touch</a>
         </div>
       </div>
-      <figure class="ocean-figure">
-        <div class="window-surround">
-          <div class="art-frame">
-            <img id="home-ocean" src="ocean.webp" width="1536" height="1024" alt="Pastel light reflected on an open sea" fetchpriority="high">
-            <canvas data-water-image="home-ocean" data-horizon=".58" data-position-y=".59" aria-hidden="true"></canvas>
-            <button type="button" id="motion" hidden aria-pressed="false">Pause water</button>
-          </div>
+      <div class="ocean">
+        <div class="ocean-paint" aria-hidden="true">
+          <img id="home-ocean" src="ocean.webp" width="1536" height="1024" alt="" fetchpriority="high">
+          <canvas data-water-image="home-ocean" data-horizon=".58" data-position-y=".59"></canvas>
         </div>
-        <figcaption class="art-caption"><q>I could be anything I want.</q> <cite>SOPHIE</cite></figcaption>
-      </figure>
+        <details class="ocean-note">
+          <summary>
+            <span class="note-label" data-closed>Read note</span>
+            <span class="note-label" data-open>Close note</span>
+          </summary>
+          <p class="ocean-words">I can be anything I want</p>
+        </details>
+        <button type="button" id="motion" hidden aria-pressed="false">Pause water</button>
+      </div>
     </section><section class="current-band" aria-labelledby="current-title"><div class="wrap">
   <div class="section-heading">
 <h2 id="current-title">Current work</h2>
