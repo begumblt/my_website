@@ -246,7 +246,7 @@ body.page-memo {
   filter: drop-shadow(0 0 1px #2b6f9ca6) drop-shadow(0 4px 6px #1f5f8a70);
   transform: rotate(-24deg);
 }
-/* The trail, exactly in line with the tail. On small screens it simply runs off the left edge. */
+/* The trail, exactly in line with the tail. Once the plane has stopped, it spreads out and dissolves. */
 .plane::before {
   content: '';
   position: absolute;
@@ -259,9 +259,17 @@ body.page-memo {
   filter: blur(1px);
   transform: rotate(-24deg);
   transform-origin: 100% 50%;
+  opacity: 0;
+  animation: trail-dissolve 5s linear .3s;
 }
-.paused .plane {
+.paused .plane,
+.paused .plane::before {
   animation: none;
+}
+@keyframes trail-dissolve {
+  0%, 40% { opacity: 1; filter: blur(1px); transform: rotate(-24deg); }
+  70% { opacity: .55; filter: blur(2px); transform: rotate(-24deg) scaleY(2.3); }
+  100% { opacity: 0; filter: blur(3px); transform: rotate(-24deg) scaleY(3.8); }
 }
 @keyframes plane-in {
   from { opacity: 0; transform: translate(-240px, 107px); }
