@@ -6,6 +6,12 @@
   .page-home .home-greeting h1 .about-open:hover{text-decoration-color:currentColor}
   .about-open:focus-visible{outline:2px solid #566b99;outline-offset:4px;border-radius:8px}
 
+  /* The quote is a link too. Only its words are underlined. */
+  .home-quote a{display:inline-block}
+  .home-quote a>span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.24em;text-decoration-color:#30526773;transition:text-decoration-color .2s}
+  .home-quote a:hover>span{text-decoration-color:currentColor}
+  .home-quote a:focus-visible{outline:2px solid #566b99;outline-offset:6px;border-radius:6px}
+
   .about{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;cursor:pointer;
     overflow:hidden auto;overscroll-behavior:contain;background:none;color:#24485c}
   .about::backdrop{background:none}
@@ -38,8 +44,7 @@
     <canvas id="ocean-motion" data-water-image="home-ocean" data-horizon=".58" data-position-y=".59" aria-hidden="true"></canvas>
     <div class="home-greeting">
       <h1 id="welcome-title">Hi, I am <button class="about-open" type="button" aria-haspopup="dialog" aria-controls="about">Begüm</button></h1>
-      <p class="home-quote">“I could be anything I want.”<cite>— SOPHIE</cite></p>
-      <div class="home-intro">Information Systems at TUM.<br>Building toward technical AI safety.</div>
+      <p class="home-quote"><a href="https://en.wikipedia.org/wiki/Polymath" target="_blank" rel="noopener"><span>“I could be anything I want.”</span><cite>— SOPHIE</cite></a></p>
     </div>
     <nav class="home-destinations" aria-label="Explore my world">
       <a class="destination destination-work" href="work.html">My work</a>
