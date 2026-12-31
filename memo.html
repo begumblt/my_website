@@ -212,9 +212,64 @@ body.page-memo {
   min-width: 0;
   max-width: none;
 }
-.page-memo .work-hero .lede {
-  max-width: 34em;
-  text-wrap: balance;
+/* Small enough to keep the title on one line. */
+.page-memo .work-hero h1 {
+  font-size: clamp(54px, 5.7vw, 80px);
+}
+/* The travel line, with a white plane that flies in once and then hovers. */
+.page-memo .work-hero .travel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: none;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.travel a {
+  display: inline-block;
+}
+.plane {
+  position: relative;
+  flex: none;
+  width: 64px;
+  animation: plane-in 2s cubic-bezier(.16, .7, .3, 1) .3s backwards;
+}
+.plane svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px #2b6f9ca6) drop-shadow(0 4px 6px #1f5f8a70);
+  transform: rotate(-24deg);
+  animation: plane-hover 3.5s ease-in-out 2.3s infinite alternate;
+}
+/* The trail behind it. On small screens it simply runs off the left edge. */
+.plane::before {
+  content: '';
+  position: absolute;
+  right: 50px;
+  top: 40px;
+  width: 190px;
+  height: 7px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #ffffff00, #ffffffe6);
+  filter: blur(1px);
+  transform: rotate(-24deg);
+  transform-origin: 100% 50%;
+}
+.paused .plane,
+.paused .plane svg {
+  animation: none;
+}
+@keyframes plane-in {
+  from { opacity: 0; transform: translate(-240px, 107px); }
+}
+@keyframes plane-hover {
+  to { transform: translateY(-4px) rotate(-22deg); }
 }
 
 /* The links: glossy pills, like the buttons on the landing page. */
@@ -630,14 +685,28 @@ button.trigger {
       linear-gradient(165deg, #fffffff0, #f8fcffdd 50%, #f6effce0);
   }
 }
-@media (max-width: 430px) {
+@media (max-width: 700px) {
+  .page-memo .work-hero .travel {
+    gap: 13px;
+    font-size: 19px;
+  }
+  .plane {
+    width: 54px;
+  }
+  .plane::before {
+    right: 42px;
+    top: 34px;
+  }
+}
+@media (max-width: 480px) {
   .page-memo .work-hero h1 {
-    font-size: 13.2vw;
+    font-size: 11.4vw;
   }
 }
 
 /* Printing: plain page, everything revealed. */
 @media print {
+  .plane,
   .notebook,
   .comment-open,
   .comment-box {
@@ -737,7 +806,11 @@ button.trigger {
     <section class="page-hero work-hero">
       <div class="hero-text">
         <h1>My Career Memo</h1>
-        <p class="lede">I am in the Bay Area from 4 to 17 January, <a href="https://signal.me/#eu/WVFRvUszeGaZPSOIOIsLxTfWavTEEKtratC3bzKyz_k6vvFRVNNF0poPwxwZZbN7" target="_blank" rel="noopener">let's meet for coffee</a></p>
+        <!-- The most important line right now: a white plane flies in next to it. -->
+        <p class="lede travel">
+          <span class="plane" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M59 32c0-2.6-5-4-9.500-4H40.500L27.500 9.500h-6L27 28H15l-5-6.500H5.500L8 32 5.500 42.500H10L15 36h12l-5.500 18.500h6L40.500 36H49.500c4.500 0 9.500-1.400 9.500-4z"/></svg></span>
+          <span>I am in the Bay Area from 4&nbsp;to&nbsp;17&nbsp;January, <a href="https://signal.me/#eu/WVFRvUszeGaZPSOIOIsLxTfWavTEEKtratC3bzKyz_k6vvFRVNNF0poPwxwZZbN7" target="_blank" rel="noopener">let's meet for coffee</a></span>
+        </p>
       </div>
 
       <!-- The links on the right-hand side. One <li> per link. -->
