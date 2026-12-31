@@ -846,9 +846,12 @@ button.trigger {
   (function () {
     'use strict';
 
-    /* Comments and notepad entries are emailed here straight away, through formsubmit.co. */
+    /* Used only for the "send it by email" link, when sending from the page does not work. */
     var MAIL_TO = 'balatbegum@gmail.com';
-    var SEND_TO = 'https://formsubmit.co/ajax/' + MAIL_TO;
+    /* Comments and notepad entries are emailed straight away through web3forms.com, to the inbox the key belongs to.
+       Paste the access key between the quotes. It is made to be public: all it can do is send mail to that inbox. */
+    var ACCESS_KEY = '';
+    var SEND_TO = 'https://api.web3forms.com/submit';
     /* Sending works from the live page only. Previews and downloaded copies cannot reach the mail service. */
     var LIVE_PAGE = 'https://begumbalat.com/memo.html';
     var isLive = location.hostname.replace(/^www\./, '') === new URL(LIVE_PAGE).hostname;
@@ -1007,44 +1010,39 @@ button.trigger {
           say('This is only a preview, so nothing was sent. Sending works on the live page: ', link('begumbalat.com/memo.html', LIVE_PAGE), '.');
           return;
         }
-        /* _url tells the mail service which page this is, so it only has to be switched on once. */
-        var mail = { _url: LIVE_PAGE, _subject: kind + ' from ' + from, _template: 'box', _captcha: 'false', _honey: form.elements._honey.value };
-        if (about.section) mail.Section = about.section;
-        if (about.quote) mail['Selected part'] = about.quote;
-        mail[about.quote ? 'Comment' : 'Note'] = text;
-        mail.From = from;
+        /* The hidden field is invisible to people, so only bots fill it in. */
+        if (form.elements._honey.value) { say('Sent, thank you!'); return; }
+        var body = (about.quote ? 'About: "' + about.quote + '"\n\n' : '') + text + '\n\nFrom: ' + from;
+        var byEmail = link('send it by email', 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(kind) + '&body=' + encodeURIComponent(body));
+        if (!ACCESS_KEY) { say('This page cannot send by itself yet. Please ', byEmail, '.'); return; }
+
+        var mail = new FormData();
+        mail.append('access_key', ACCESS_KEY);
+        mail.append('subject', kind + ' from ' + from);
+        mail.append('from_name', 'Memo page');
         /* If they left an email address, "Reply" in the inbox goes to them. */
-        if (/^\S+@\S+\.\S+$/.test(from)) mail._replyto = from;
+        if (/^\S+@\S+\.\S+$/.test(from)) mail.append('email', from);
+        if (about.section) mail.append('Section', about.section);
+        if (about.quote) mail.append('Selected part', about.quote);
+        mail.append(about.quote ? 'Comment' : 'Note', text);
+        mail.append('From', from);
         button.disabled = true;
         say('Sending...');
         /* Give up after 20 seconds instead of saying "Sending..." forever. */
         var stop = new AbortController();
         var timer = setTimeout(function () { stop.abort(); }, 20000);
-        var refusal = '';
-        fetch(SEND_TO, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(mail),
-          signal: stop.signal
-        })
+        var answered = false;
+        fetch(SEND_TO, { method: 'POST', body: mail, signal: stop.signal })
           .then(function (answer) { return answer.json(); })
           .then(function (answer) {
-            if (String(answer.success) !== 'true') {
-              refusal = String(answer.message || 'no reason given');
-              throw new Error(refusal);
-            }
+            answered = true;
+            if (answer.success !== true) throw new Error(answer.message);
             form.elements.text.value = '';
             say('Sent, thank you!');
             onSent();
           })
           .catch(function () {
-            var body = (about.quote ? 'About: "' + about.quote + '"\n\n' : '') + text + '\n\nFrom: ' + from;
-            var byEmail = link('send it by email', 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(kind) + '&body=' + encodeURIComponent(body));
-            if (/activat/i.test(refusal)) {
-              say('Not switched on yet. Begüm: click "Activate Form" in the mail FormSubmit just sent you (check spam). Everyone else: please ', byEmail, '.');
-            } else {
-              say(refusal ? 'The mail service did not accept this. Please try again or ' : 'The mail service could not be reached. Please try again or ', byEmail, '.');
-            }
+            say(answered ? 'The mail service did not accept this. Please try again or ' : 'The mail service could not be reached. Please try again or ', byEmail, '.');
           })
           .then(function () { clearTimeout(timer); button.disabled = false; });
       });
