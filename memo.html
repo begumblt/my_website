@@ -715,6 +715,7 @@ button.trigger {
     <nav id="navigation" aria-label="Main navigation">
       <a href="work.html">My work</a>
       <a href="memo.html" aria-current="page">My memo</a>
+      <a href="fig-tree.html">The fig tree project</a>
     </nav>
 
     <button class="motion-toggle" id="motion"
@@ -849,6 +850,9 @@ button.trigger {
     /* Comments and notepad entries are emailed here straight away, through formsubmit.co. */
     var MAIL_TO = 'balatbegum@gmail.com';
     var SEND_TO = 'https://formsubmit.co/ajax/' + MAIL_TO;
+    /* Sending works from the live page only. Previews and downloaded copies cannot reach the mail service. */
+    var LIVE_PAGE = 'https://begumbalat.com/memo.html';
+    var isLive = location.hostname.replace(/^www\./, '') === new URL(LIVE_PAGE).hostname;
 
     /* 1. Click-to-reveal. Each marked word becomes a button; one click shows the text behind it,
           and it stays open. */
@@ -981,14 +985,31 @@ button.trigger {
     function setupForm(form, getAbout, onSent) {
       var status = form.querySelector('.note-status');
       var button = form.querySelector('[type=submit]');
+      function say() {
+        status.textContent = '';
+        status.append.apply(status, arguments);
+        status.scrollIntoView({ block: 'nearest' });
+      }
+      function link(text, address) {
+        var a = document.createElement('a');
+        a.href = address;
+        a.textContent = text;
+        if (address.indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+        return a;
+      }
       form.addEventListener('submit', function (event) {
         event.preventDefault();
         var kind = form.dataset.kind;
         var about = getAbout();
         var text = form.elements.text.value.trim();
         var from = form.elements.from.value.trim();
-        if (!text || !from) { status.textContent = 'Please fill in both fields.'; return; }
-        var mail = { _subject: kind + ' from ' + from, _template: 'box', _captcha: 'false', _honey: form.elements._honey.value };
+        if (!text || !from) { say('Please fill in both fields.'); return; }
+        if (!isLive) {
+          say('This is only a preview, so nothing was sent. Sending works on the live page: ', link('begumbalat.com/memo.html', LIVE_PAGE), '.');
+          return;
+        }
+        /* _url tells the mail service which page this is, so it only has to be switched on once. */
+        var mail = { _url: LIVE_PAGE, _subject: kind + ' from ' + from, _template: 'box', _captcha: 'false', _honey: form.elements._honey.value };
         if (about.section) mail.Section = about.section;
         if (about.quote) mail['Selected part'] = about.quote;
         mail[about.quote ? 'Comment' : 'Note'] = text;
@@ -996,28 +1017,37 @@ button.trigger {
         /* If they left an email address, "Reply" in the inbox goes to them. */
         if (/^\S+@\S+\.\S+$/.test(from)) mail._replyto = from;
         button.disabled = true;
-        status.textContent = 'Sending...';
+        say('Sending...');
+        /* Give up after 20 seconds instead of saying "Sending..." forever. */
+        var stop = new AbortController();
+        var timer = setTimeout(function () { stop.abort(); }, 20000);
+        var refusal = '';
         fetch(SEND_TO, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(mail)
+          body: JSON.stringify(mail),
+          signal: stop.signal
         })
           .then(function (answer) { return answer.json(); })
           .then(function (answer) {
-            if (String(answer.success) !== 'true') throw new Error(answer.message);
+            if (String(answer.success) !== 'true') {
+              refusal = String(answer.message || 'no reason given');
+              throw new Error(refusal);
+            }
             form.elements.text.value = '';
-            status.textContent = 'Sent, thank you!';
+            say('Sent, thank you!');
             onSent();
           })
           .catch(function () {
             var body = (about.quote ? 'About: "' + about.quote + '"\n\n' : '') + text + '\n\nFrom: ' + from;
-            var link = document.createElement('a');
-            link.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(kind) + '&body=' + encodeURIComponent(body);
-            link.textContent = 'send it by email';
-            status.textContent = 'That did not go through. Please try again or ';
-            status.append(link, '.');
+            var byEmail = link('send it by email', 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(kind) + '&body=' + encodeURIComponent(body));
+            if (/activat/i.test(refusal)) {
+              say('Not switched on yet. Begüm: click "Activate Form" in the mail FormSubmit just sent you (check spam). Everyone else: please ', byEmail, '.');
+            } else {
+              say(refusal ? 'The mail service did not accept this. Please try again or ' : 'The mail service could not be reached. Please try again or ', byEmail, '.');
+            }
           })
-          .then(function () { button.disabled = false; });
+          .then(function () { clearTimeout(timer); button.disabled = false; });
       });
     }
     setupForm(document.querySelector('.note-form'), function () { return {}; }, function () {});
