@@ -17,7 +17,8 @@ No package installation or build is needed. The `.nojekyll` file keeps the websi
 
 - `index.html`: homepage and profile links
 - `work.html`: MAISSI, research, work experience and community
-- `goals.html`: current goals
+- `memo.html`: career memo, with its own styles and script inside
+- `goals.html`: forwards old links to the memo
 - `fig-tree.html`: the Fig Tree Project
 - `style.css`: appearance and responsive layouts
 - `app.js`: water and tree animations, menu and motion toggle
