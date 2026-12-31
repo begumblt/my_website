@@ -1,17 +1,63 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c5e7e7"><meta name="description" content="Begüm Balat — Information Systems at TUM, technical AI safety, community building and possible futures."><title>Begüm Balat — Possible futures</title><link rel="canonical" href="https://begumbalat.com/"><meta property="og:type" content="website"><meta property="og:title" content="Begüm Balat — Possible futures"><meta property="og:description" content="Information Systems at TUM, technical AI safety, community building and possible futures."><meta property="og:url" content="https://begumbalat.com/"><meta property="og:site_name" content="Begüm Balat"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Begüm Balat — Possible futures"><meta name="twitter:description" content="Information Systems at TUM, technical AI safety, community building and possible futures."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head><body class="page-home"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="Return to the main page" title="Return to the main page"><span class="brand-name">begüm</span><span class="brand-star" aria-hidden="true">✧</span></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="work.html" >My work</a><a href="memo.html" >My memo</a><a href="fig-tree.html" >The fig tree project</a></nav><button class="motion-toggle" id="motion" aria-label="Pause animations" aria-pressed="false"><span class="motion-icon">Ⅱ</span><span class="motion-label">Motion on</span></button></header><main id="main" class="home-main">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#c5e7e7"><meta name="description" content="Begüm Balat — Information Systems at TUM, technical AI safety, community building and possible futures."><title>Begüm Balat — Possible futures</title><link rel="canonical" href="https://begumbalat.com/"><meta property="og:type" content="website"><meta property="og:title" content="Begüm Balat — Possible futures"><meta property="og:description" content="Information Systems at TUM, technical AI safety, community building and possible futures."><meta property="og:url" content="https://begumbalat.com/"><meta property="og:site_name" content="Begüm Balat"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Begüm Balat — Possible futures"><meta name="twitter:description" content="Information Systems at TUM, technical AI safety, community building and possible futures."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<style>
+  /* About me: a small soap bubble by the name that grows into a big one. Only this page uses it. */
+  .name-line{position:relative;width:max-content;max-width:100%;margin:0 auto}
+  .name-line h1{cursor:pointer}
+  .about-open{--size:clamp(80px,6.6vw,96px);
+    position:absolute;left:100%;bottom:100%;width:var(--size);height:var(--size);margin:0 0 -46px -20px;padding:0;
+    display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;
+    background:radial-gradient(closest-side,#ffffffc4 0 40%,#ffffff00 92%),url(bubble.webp) center/100% 100%;
+    color:#294d62;font:700 14px/1.15 var(--sans);text-align:center;transition:transform .25s}
+  .about-open:hover,.name-line h1:hover+.about-open{transform:translateY(-3px) scale(1.07)}
+  .about-open:focus-visible{outline:2px solid #566b99;outline-offset:3px}
+
+  .about{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;
+    overflow:hidden auto;overscroll-behavior:contain;background:none;color:#294d62}
+  .about::backdrop{background:none}
+  .about-space{position:relative;display:grid;place-items:center;min-height:100%;padding:20px 0;overflow:hidden}
+  .about-film{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+    background:url(bubble.webp) center/100% 100%,radial-gradient(closest-side,#ffffffcc 0 56%,#ffffff94 78%,#ffffff1f 98%)}
+  .about-text{position:relative;outline:0;font-size:17px;text-align:center;overflow-wrap:break-word}
+  .about-text p{margin:0 0 .7em;line-height:1.55;text-wrap:pretty}
+  .about-text p:last-child{margin:0}
+  .about-text a{color:#6236a8;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:#6236a873}
+  .about-text a:hover{color:#43207d;text-decoration-color:currentColor}
+  .about-text a:focus-visible,.about-pop:focus-visible{outline:2px solid #566b99;outline-offset:3px;border-radius:4px}
+  .about-side{float:left;width:50%}
+  .about-side+.about-side{float:right}
+  .about-pop{min-height:40px;margin-top:2px;padding:9px 18px;border:1px solid #ffffffd9;border-radius:20px;cursor:pointer;
+    background:linear-gradient(180deg,#ffffffd9 0%,#ffffff9e 44%,#dccff3b8 100%);box-shadow:inset 0 1px 1px #fff,0 4px 14px #3e687b22;
+    color:#294d62;font:700 13px/1.5 var(--sans)}
+  .about-pop:focus-visible{border-radius:20px}
+  .about-burst{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+
+  .home-greeting,.home-destinations{transition:opacity .3s}
+  .paused .home-greeting,.paused .home-destinations{transition:none}
+  .about-is-open .home-greeting,.about-is-open .home-destinations{opacity:0}
+  .about-is-open .about-open{visibility:hidden}
+  @media(max-width:760px){
+    .about-open{--size:68px;margin:0 0 -13px -32px;font-size:13px}
+    .about-text{font-size:16px}
+  }
+  @media(max-width:350px){.about-open{left:auto;right:-10px;margin-left:0}.about-text{font-size:15px}}
+  @media(max-height:480px){.about-open{--size:62px;margin-bottom:-30px;font-size:12px}}
+  @media(min-width:1100px) and (min-height:720px){.about-text{font-size:18px}}
+</style>
+</head><body class="page-home"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="Return to the main page" title="Return to the main page"><span class="brand-name">begüm</span><span class="brand-star" aria-hidden="true">✧</span></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="work.html" >My work</a><a href="memo.html" >My memo</a></nav><button class="motion-toggle" id="motion" aria-label="Pause animations" aria-pressed="false"><span class="motion-icon">Ⅱ</span><span class="motion-label">Motion on</span></button></header><main id="main" class="home-main">
   <section class="water-world" aria-labelledby="welcome-title">
     <img id="home-ocean" class="water-background" src="ocean.webp" alt="" fetchpriority="high">
     <canvas id="ocean-motion" data-water-image="home-ocean" data-horizon=".58" data-position-y=".59" aria-hidden="true"></canvas>
     <div class="home-greeting">
-      <h1 id="welcome-title">Hi, I am Begüm</h1>
+      <div class="name-line">
+        <h1 id="welcome-title">Hi, I am Begüm</h1>
+        <button class="about-open" type="button" aria-haspopup="dialog" aria-controls="about">about<br>me</button>
+      </div>
       <p class="home-quote">“I could be anything I want.”<cite>— SOPHIE</cite></p>
       <div class="home-intro">Information Systems at TUM.<br>Building toward technical AI safety.</div>
     </div>
     <nav class="home-destinations" aria-label="Explore my world">
       <a class="destination destination-work" href="work.html">My work</a>
       <a class="destination destination-goals" href="memo.html">My memo</a>
-      
-      <a class="destination destination-fig" href="fig-tree.html">The fig tree project</a>
     </nav>
     <div class="linkbar professional-links home-professional-links" aria-label="Professional profiles and CV">
       <a class="profile-icon profile-cv" href="Begum_Balat_CV.pdf" download="Begum_Balat_CV.pdf" aria-label="Download my CV" title="Download my CV">CV</a>
@@ -24,4 +70,164 @@
     </div>
   </section>
 </main>
-<script src="app.js" defer></script></body></html>
+<dialog id="about" class="about" aria-label="About me">
+  <div class="about-space">
+    <div class="about-film"></div>
+    <div class="about-text" tabindex="-1" autofocus>
+      <div class="about-side"></div><div class="about-side"></div>
+      <p>I&nbsp;am the person you could call to connect the dots together, or stress test your hottest takes with. I&nbsp;aspire to be a true polymath, fuelled by ADHD. I&nbsp;like chatting with people who I&nbsp;have minimal in common with and absorbing every experience I&nbsp;can rhizomatically.</p>
+      <p>I&nbsp;get really particular about <a href="https://open.spotify.com/playlist/46ueUZvXYiFBLM4zzhYoOj" target="_blank" rel="noopener">tumblr-era music</a>, <a href="https://youtu.be/vcgXeophaaQ" target="_blank" rel="noopener">60s-70s NY art scene</a> and enjoy laughing at <a href="https://youtu.be/tRq6ObXRqrk" target="_blank" rel="noopener">horror movies</a>. I&nbsp;cherish those who have good <a href="https://youtu.be/_LvkM-Wp2iI" target="_blank" rel="noopener">“bad taste”</a>.</p>
+      <p>Beware that I&nbsp;will bring up AI safety at socials, but I&nbsp;want you to care too!</p>
+      <p><button class="about-pop" type="button">pop the bubble</button></p>
+    </div>
+  </div>
+</dialog>
+<script src="app.js" defer></script>
+<script>
+/* The About me bubble. It opens from the small bubble (or the name) and pops with its button, Escape or a click beside it. */
+(() => {
+  const small = document.querySelector('.about-open'), name = document.getElementById('welcome-title');
+  const box = document.getElementById('about');
+  const film = box.querySelector('.about-film'), text = box.querySelector('.about-text');
+  const sides = [...box.querySelectorAll('.about-side')], end = text.lastElementChild;
+  const picture = new Image(); picture.src = 'bubble.webp';
+  const still = () => document.body.classList.contains('paused') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RIM = 38;
+  let regrow = null;
+
+  // Lays the words out inside a circle of radius r and tells whether they fit. Where the circle is
+  // larger than the window (phones), the window's own edges hold the words and the bubble runs past them.
+  function tryRadius(r) {
+    const w = Math.min(2 * r, box.clientWidth - 48), h = Math.min(1.9 * r, box.clientHeight - 40);
+    text.style.width = w + 'px';
+    const curve = [];
+    for (let i = 0; i <= 32; i++) {
+      const y = h * i / 32, half = Math.sqrt(Math.max(0, r * r - (y - h / 2) ** 2));
+      curve.push([Math.max(0, w / 2 - half), y]);
+    }
+    sides[0].style.height = sides[1].style.height = h + 'px';
+    sides[0].style.shapeOutside = `polygon(0 0,${curve.map(([x, y]) => `${x}px ${y}px`)},0 ${h}px)`;
+    sides[1].style.shapeOutside = `polygon(100% 0,${curve.map(([x, y]) => `calc(100% - ${x}px) ${y}px`)},100% ${h}px)`;
+    return end.getBoundingClientRect().bottom - text.getBoundingClientRect().top <= h;
+  }
+  function fit() {
+    let low = 100, high = 640;
+    if (tryRadius(high)) {
+      while (high - low > 3) { const r = (low + high) / 2; if (tryRadius(r)) high = r; else low = r; }
+      tryRadius(high);
+    } else {                                   // a very small window or very large letters: plain lines that scroll
+      sides.forEach(side => side.removeAttribute('style'));
+      high = Math.hypot(text.offsetWidth, text.offsetHeight) / 2;
+    }
+    film.style.width = film.style.height = 2 * (high + RIM) + 'px';
+  }
+
+  function open() {
+    if (box.open) return;
+    regrow?.cancel();
+    const from = small.getBoundingClientRect();
+    document.body.classList.add('about-is-open');
+    box.showModal(); fit();
+    if (still()) return;
+    const to = film.getBoundingClientRect(), c = 'translate(-50%,-50%)';
+    const x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2;
+    film.animate([
+      {transform: `translate(${x}px,${y}px) ${c} scale(${from.width / to.width})`, easing: 'cubic-bezier(.3,.05,.25,1)'},
+      {transform: `${c} scale(1.05,1.015)`, offset: .58, easing: 'ease-in-out'},
+      {transform: `${c} scale(.985,1.02)`, offset: .74, easing: 'ease-in-out'},
+      {transform: `${c} scale(1.008,.993)`, offset: .88, easing: 'ease-in-out'},
+      {transform: c}
+    ], 850);
+    text.animate([{opacity: 0}, {opacity: 0, offset: .38}, {opacity: 1, offset: .7}, {opacity: 1}], 850);
+  }
+
+  function restore() {
+    if (!document.body.classList.contains('about-is-open')) return;
+    document.body.classList.remove('about-is-open'); small.focus({preventScroll: true});
+  }
+
+  // The film opens where it was touched and leaves a spray of drops and a few tiny bubbles that drift up.
+  function burst(touchX, touchY) {
+    const b = film.getBoundingClientRect(), R = b.width / 2, cx = b.left + R, cy = b.top + R;
+    if (R < 4) return;
+    const away = Math.hypot(touchX - cx, touchY - cy) || 1, reach = Math.min(1, R / away);
+    const hx = cx + (touchX - cx) * reach, hy = cy + (touchY - cy) * reach, far = R + Math.hypot(hx - cx, hy - cy);
+    const layer = document.createElement('canvas'), g = layer.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+    layer.className = 'about-burst'; layer.setAttribute('aria-hidden', 'true');
+    layer.width = innerWidth * dpr; layer.height = innerHeight * dpr; document.body.append(layer);
+    const veil = g.createRadialGradient(cx, cy, 0, cx, cy, R);
+    veil.addColorStop(0, '#ffffffcc'); veil.addColorStop(.56, '#ffffffcc'); veil.addColorStop(.78, '#ffffff94'); veil.addColorStop(.98, '#ffffff1f');
+    const speed = far / .13, tints = ['255,255,255', '255,255,255', '196,170,255', '255,176,226', '150,232,240'];
+    const drops = Array.from({length: 230}, () => {
+      const a = Math.random() * 6.283, q = Math.random() < .7 ? .92 + Math.random() * .08 : Math.sqrt(Math.random());
+      const x = cx + Math.cos(a) * q * R, y = cy + Math.sin(a) * q * R, d = Math.hypot(x - hx, y - hy) || 1, out = 50 + Math.random() * 190;
+      return {x, y, start: d / speed, vx: (x - hx) / d * 120 + Math.cos(a) * out, vy: (y - hy) / d * 120 + Math.sin(a) * out,
+        size: .9 + Math.random() ** 3 * 4, life: .35 + Math.random() * .55, tint: tints[Math.random() * tints.length | 0]};
+    });
+    const tiny = Array.from({length: 12}, (_, i) => {
+      const a = (i + Math.random()) / 12 * 6.283, out = 60 + Math.random() * 90;
+      return {x: cx + Math.cos(a) * R * .93, y: cy + Math.sin(a) * R * .93, vx: Math.cos(a) * out, vy: Math.sin(a) * out,
+        size: 5 + Math.random() ** 2 * 11, life: .6 + Math.random() * .8, rise: 40 + Math.random() * 50};
+    });
+    const ready = picture.complete && picture.naturalWidth > 0;
+    let begin = null;
+    (function frame(now) {
+      begin ??= now;
+      const t = Math.max(0, now - begin) / 1000, hole = t * speed;
+      let busy = hole < far;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, innerWidth, innerHeight);
+      if (busy) {
+        g.fillStyle = veil; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
+        if (ready) g.drawImage(picture, cx - R, cy - R, 2 * R, 2 * R);
+        g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(hx, hy, hole, 0, 7); g.fill();
+        g.globalCompositeOperation = 'source-over';
+        g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip();          // the film gathers along the edge of the hole
+        g.beginPath(); g.arc(hx, hy, hole, 0, 7); g.strokeStyle = '#ffffffd9'; g.lineWidth = 3; g.stroke(); g.restore();
+      }
+      for (const p of drops) {
+        const s = t - p.start;
+        if (s > p.life) continue;
+        busy = true; if (s < 0) continue;
+        const glide = (1 - Math.exp(-5 * s)) / 5, fade = 1 - s / p.life;
+        g.fillStyle = `rgba(${p.tint},${.95 * fade})`; g.beginPath();
+        g.arc(p.x + p.vx * glide, p.y + p.vy * glide + 260 * s * s, p.size * (.6 + .4 * fade), 0, 7); g.fill();
+      }
+      if (ready) for (const p of tiny) {
+        const s = t - .08;
+        if (s > p.life) continue;
+        busy = true; if (s < 0) continue;
+        const glide = (1 - Math.exp(-3 * s)) / 3, size = p.size * Math.min(1, .4 + s * 5);
+        g.globalAlpha = Math.min(1, (p.life - s) * 5);
+        g.drawImage(picture, p.x + p.vx * glide - size, p.y + p.vy * glide - p.rise * s - size, 2 * size, 2 * size);
+        g.globalAlpha = 1;
+      }
+      if (busy && t < 2) requestAnimationFrame(frame); else layer.remove();
+    })(performance.now());
+  }
+  function pop(x, y) {
+    if (!box.open) return;
+    if (!still()) {
+      burst(x, y);
+      regrow = small.animate([{transform: 'scale(0)'}, {transform: 'scale(1.14)', offset: .55}, {transform: 'scale(.96)', offset: .8}, {transform: 'none'}],
+        {duration: 600, delay: 380, fill: 'backwards', easing: 'ease-out'});
+    }
+    box.close(); restore();
+  }
+
+  small.addEventListener('click', open);
+  name.addEventListener('click', open);
+  box.addEventListener('click', e => {
+    const button = e.target.closest('.about-pop');
+    if (!button && e.target.closest('.about-film,.about-text')) return;
+    const b = (button || film).getBoundingClientRect();
+    if (button || !e.detail) pop(b.left + b.width / 2, b.top + b.height / 2); else pop(e.clientX, e.clientY);
+  });
+  box.addEventListener('cancel', e => {
+    e.preventDefault();
+    const b = film.getBoundingClientRect(); pop(b.left + b.width * .8, b.top + b.height * .15);
+  });
+  box.addEventListener('close', restore);
+  addEventListener('resize', () => { if (box.open) fit(); });
+})();
+</script>
+</body></html>
