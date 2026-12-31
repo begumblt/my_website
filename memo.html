@@ -216,7 +216,7 @@ body.page-memo {
 .page-memo .work-hero h1 {
   font-size: clamp(54px, 5.7vw, 80px);
 }
-/* The travel line, with a white plane that flies in once and then hovers. */
+/* The travel line, with a white plane that flies in once and then stays put. */
 .page-memo .work-hero .travel {
   display: flex;
   align-items: center;
@@ -245,14 +245,13 @@ body.page-memo {
   stroke-linejoin: round;
   filter: drop-shadow(0 0 1px #2b6f9ca6) drop-shadow(0 4px 6px #1f5f8a70);
   transform: rotate(-24deg);
-  animation: plane-hover 3.5s ease-in-out 2.3s infinite alternate;
 }
-/* The trail behind it. On small screens it simply runs off the left edge. */
+/* The trail, exactly in line with the tail. On small screens it simply runs off the left edge. */
 .plane::before {
   content: '';
   position: absolute;
-  right: 50px;
-  top: 40px;
+  right: 81.4%;
+  top: calc(63.9% - 3.5px);
   width: 190px;
   height: 7px;
   border-radius: 7px;
@@ -261,15 +260,11 @@ body.page-memo {
   transform: rotate(-24deg);
   transform-origin: 100% 50%;
 }
-.paused .plane,
-.paused .plane svg {
+.paused .plane {
   animation: none;
 }
 @keyframes plane-in {
   from { opacity: 0; transform: translate(-240px, 107px); }
-}
-@keyframes plane-hover {
-  to { transform: translateY(-4px) rotate(-22deg); }
 }
 
 /* The links: glossy pills, like the buttons on the landing page. */
@@ -693,10 +688,6 @@ button.trigger {
   .plane {
     width: 54px;
   }
-  .plane::before {
-    right: 42px;
-    top: 34px;
-  }
 }
 @media (max-width: 480px) {
   .page-memo .work-hero h1 {
@@ -809,7 +800,7 @@ button.trigger {
         <!-- The most important line right now: a white plane flies in next to it. -->
         <p class="lede travel">
           <span class="plane" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M59 32c0-2.6-5-4-9.500-4H40.500L27.500 9.500h-6L27 28H15l-5-6.500H5.500L8 32 5.500 42.500H10L15 36h12l-5.500 18.500h6L40.500 36H49.500c4.500 0 9.500-1.400 9.500-4z"/></svg></span>
-          <span>I am in the Bay Area from 4&nbsp;to&nbsp;17&nbsp;January, <a href="https://signal.me/#eu/WVFRvUszeGaZPSOIOIsLxTfWavTEEKtratC3bzKyz_k6vvFRVNNF0poPwxwZZbN7" target="_blank" rel="noopener">let's meet for coffee</a></span>
+          <span>I am in the Bay Area from 4&nbsp;to&nbsp;17&nbsp;January, <a href="https://signal.me/#eu/WVFRvUszeGaZPSOIOIsLxTfWavTEEKtratC3bzKyz_k6vvFRVNNF0poPwxwZZbN7" target="_blank" rel="noopener">let's meet for coffee!</a></span>
         </p>
       </div>
 
