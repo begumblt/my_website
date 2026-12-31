@@ -447,6 +447,10 @@ body.page-memo {
   font-size: 14px;
   line-height: 1.5;
 }
+.note-status a {
+  color: var(--click);
+  text-decoration: underline;
+}
 .page-memo .note-status:empty {
   display: none;
 }
@@ -813,6 +817,7 @@ button.trigger {
             <input id="note-from" name="from" maxlength="200" required autocomplete="email" placeholder="Your name or email">
             <button class="glossy" type="submit">Send</button>
           </div>
+          <input class="sr-only" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="note-status" role="status"></p>
         </form>
       </section>
@@ -831,6 +836,7 @@ button.trigger {
       <button class="comment-close" type="button">Cancel</button>
       <button class="glossy" type="submit">Send</button>
     </div>
+    <input class="sr-only" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="note-status" role="status"></p>
   </form>
 
@@ -841,11 +847,9 @@ button.trigger {
   (function () {
     'use strict';
 
-    /* Where comments and notebook entries go.
-       Paste the web address from the Google Sheet setup between the quotes (see memo-handover.md).
-       While it is empty, Send opens the visitor's own mail app with the text filled in. */
-    var SEND_TO = '';
+    /* Comments and notepad entries are emailed here straight away, through formsubmit.co. */
     var MAIL_TO = 'balatbegum@gmail.com';
+    var SEND_TO = 'https://formsubmit.co/ajax/' + MAIL_TO;
 
     /* 1. Click-to-reveal. Each marked word becomes a button; one click shows the text behind it,
           and it stays open. */
@@ -974,42 +978,50 @@ button.trigger {
     }
     syncMotion();
 
-    /* 5. Sending a comment or a notebook entry. */
-    function setupForm(form, getQuote, onSent) {
+    /* 5. Sending a comment or a notepad entry. */
+    function setupForm(form, getAbout, onSent) {
       var status = form.querySelector('.note-status');
       var button = form.querySelector('[type=submit]');
-      if (!SEND_TO) button.textContent = 'Send by email';
       form.addEventListener('submit', function (event) {
         event.preventDefault();
-        var entry = {
-          kind: form.dataset.kind,
-          quote: getQuote(),
-          text: form.elements.text.value.trim(),
-          from: form.elements.from.value.trim()
-        };
-        if (!entry.text || !entry.from) { status.textContent = 'Please fill in both fields.'; return; }
-        if (!SEND_TO) {
-          var body = (entry.quote ? 'About: "' + entry.quote + '"\n\n' : '') + entry.text + '\n\nFrom: ' + entry.from;
-          location.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(entry.kind) + '&body=' + encodeURIComponent(body);
-          status.textContent = 'Your mail app should open with this filled in. Press send there.';
-          onSent(false);
-          return;
-        }
+        var kind = form.dataset.kind;
+        var about = getAbout();
+        var text = form.elements.text.value.trim();
+        var from = form.elements.from.value.trim();
+        if (!text || !from) { status.textContent = 'Please fill in both fields.'; return; }
+        var mail = { _subject: kind + ' from ' + from, _template: 'box', _captcha: 'false', _honey: form.elements._honey.value };
+        if (about.section) mail.Section = about.section;
+        if (about.quote) mail['Selected part'] = about.quote;
+        mail[about.quote ? 'Comment' : 'Note'] = text;
+        mail.From = from;
+        /* If they left an email address, "Reply" in the inbox goes to them. */
+        if (/^\S+@\S+\.\S+$/.test(from)) mail._replyto = from;
         button.disabled = true;
         status.textContent = 'Sending...';
-        fetch(SEND_TO, { method: 'POST', body: JSON.stringify(entry) })
+        fetch(SEND_TO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(mail)
+        })
           .then(function (answer) { return answer.json(); })
           .then(function (answer) {
-            if (!answer.ok) throw new Error('not saved');
+            if (String(answer.success) !== 'true') throw new Error(answer.message);
             form.elements.text.value = '';
             status.textContent = 'Sent, thank you!';
-            onSent(true);
+            onSent();
           })
-          .catch(function () { status.textContent = 'That did not go through. Please try again or write to ' + MAIL_TO + '.'; })
+          .catch(function () {
+            var body = (about.quote ? 'About: "' + about.quote + '"\n\n' : '') + text + '\n\nFrom: ' + from;
+            var link = document.createElement('a');
+            link.href = 'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(kind) + '&body=' + encodeURIComponent(body);
+            link.textContent = 'send it by email';
+            status.textContent = 'That did not go through. Please try again or ';
+            status.append(link, '.');
+          })
           .then(function () { button.disabled = false; });
       });
     }
-    setupForm(document.querySelector('.note-form'), function () { return ''; }, function () {});
+    setupForm(document.querySelector('.note-form'), function () { return {}; }, function () {});
 
     /* 6. Select any text on the page to comment on it. */
     var main = document.getElementById('main');
@@ -1079,8 +1091,13 @@ button.trigger {
       quote = event.currentTarget.textContent;
       openBox();
     });
-    setupForm(box, function () { return quote; }, function (sent) {
-      if (sent) closeTimer = setTimeout(function () { closeBox(true); }, 1600);
+    setupForm(box, function () {
+      var start = range.startContainer;
+      var section = (start.nodeType === 1 ? start : start.parentElement).closest('section');
+      var heading = section && section.querySelector('h1, h2');
+      return { quote: quote, section: heading ? heading.textContent : 'In short' };
+    }, function () {
+      closeTimer = setTimeout(function () { closeBox(true); }, 1600);
     });
   })();
   </script>
