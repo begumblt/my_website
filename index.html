@@ -6,11 +6,19 @@
   .page-home .home-greeting h1 .about-open:hover{text-decoration-color:currentColor}
   .about-open:focus-visible{outline:2px solid #566b99;outline-offset:4px;border-radius:8px}
 
-  /* The quote is a link too. Only its words are underlined. */
+  /* The quote and the name under it are links too. Only the words are underlined; the name is small, so its link reaches further around it. */
+  .home-quote{padding-bottom:.45em}
   .home-quote a{display:inline-block}
   .home-quote a>span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.24em;text-decoration-color:#30526773;transition:text-decoration-color .2s}
+  .home-quote cite a{margin:-6px -12px -16px;padding:6px 12px 16px}
+  .home-quote cite a>span{text-decoration-thickness:1px;text-underline-offset:.35em}
   .home-quote a:hover>span{text-decoration-color:currentColor}
   .home-quote a:focus-visible{outline:2px solid #566b99;outline-offset:6px;border-radius:6px}
+  .home-quote cite a:focus-visible{outline-offset:-2px}
+
+  /* The two buttons sit closer to the quote, with room between them. The margin below keeps the headline where it is. */
+  .home-destinations{--up:clamp(30px,5svh,48px);gap:12px 34px;margin-top:calc(clamp(68px,11svh,110px) - var(--up));margin-bottom:var(--up)}
+  @media(max-width:760px){.home-destinations{gap:12px 26px;margin-top:calc(clamp(68px,11svh,100px) - var(--up))}}
 
   .about{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;cursor:pointer;
     overflow:hidden auto;overscroll-behavior:contain;background:none;color:#24485c}
@@ -27,7 +35,7 @@
   .about-text a:focus-visible{outline:2px solid #566b99;outline-offset:3px;border-radius:4px}
   .about-side{float:left;width:50%}
   .about-side+.about-side{float:right}
-  .about-pop{min-height:36px;margin-top:4px;padding:7px 16px;border:1px solid #ffffffe6;border-radius:18px;cursor:pointer;
+  .about-pop{min-height:36px;margin-top:4px;padding:7px 22px;border:1px solid #ffffffe6;border-radius:18px;cursor:pointer;
     background:linear-gradient(180deg,#ffffffd9 0%,#ffffff94 46%,#d6ebf5b3 100%);box-shadow:inset 0 1px 1px #fff,0 4px 14px #3e687b26;
     color:#24485c;font:700 12px/1.5 var(--sans);transition:box-shadow .2s}
   .about-pop:hover{box-shadow:inset 0 1px 1px #fff,0 6px 18px #3e687b40}
@@ -38,17 +46,17 @@
   .paused .home-greeting,.paused .home-destinations{transition:none}
   .about-is-open .home-greeting,.about-is-open .home-destinations{opacity:0}
 </style>
-</head><body class="page-home"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="Return to the main page" title="Return to the main page"><span class="brand-name">begüm</span><span class="brand-star" aria-hidden="true">✧</span></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="work.html" >My work</a><a href="memo.html" >My career memo</a></nav><button class="motion-toggle" id="motion" aria-label="Pause animations" aria-pressed="false"><span class="motion-icon">Ⅱ</span><span class="motion-label">Motion on</span></button></header><main id="main" class="home-main">
+</head><body class="page-home"><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/" aria-label="Return to the main page" title="Return to the main page"><span class="brand-name">begüm</span><span class="brand-star" aria-hidden="true">✧</span></a><button class="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Main navigation"><a href="work.html" >My Work</a><a href="memo.html" >My Career Memo</a></nav><button class="motion-toggle" id="motion" aria-label="Pause animations" aria-pressed="false"><span class="motion-icon">Ⅱ</span><span class="motion-label">Motion on</span></button></header><main id="main" class="home-main">
   <section class="water-world" aria-labelledby="welcome-title">
     <img id="home-ocean" class="water-background" src="ocean.webp" alt="" fetchpriority="high">
     <canvas id="ocean-motion" data-water-image="home-ocean" data-horizon=".58" data-position-y=".59" aria-hidden="true"></canvas>
     <div class="home-greeting">
       <h1 id="welcome-title">Hi, I am <button class="about-open" type="button" aria-haspopup="dialog" aria-controls="about">Begüm</button></h1>
-      <p class="home-quote"><a href="https://en.wikipedia.org/wiki/Polymath" target="_blank" rel="noopener"><span>“I could be anything I want.”</span><cite>— SOPHIE</cite></a></p>
+      <p class="home-quote"><a href="https://en.wikipedia.org/wiki/Polymath" target="_blank" rel="noopener"><span>“I could be anything I want.”</span></a><cite>— <a href="https://open.spotify.com/track/7ub14NqqyR1MDUTXyFBTzO" target="_blank" rel="noopener"><span>SOPHIE</span></a></cite></p>
     </div>
     <nav class="home-destinations" aria-label="Explore my world">
-      <a class="destination destination-work" href="work.html">My work</a>
-      <a class="destination destination-goals" href="memo.html">My career memo</a>
+      <a class="destination destination-work" href="work.html">My Work</a>
+      <a class="destination destination-goals" href="memo.html">My Career Memo</a>
     </nav>
     <div class="linkbar professional-links home-professional-links" aria-label="Professional profiles and CV">
       <a class="profile-icon profile-cv" href="Begum_Balat_CV.pdf" download="Begum_Balat_CV.pdf" aria-label="Download my CV" title="Download my CV">CV</a>
@@ -57,6 +65,12 @@
       </a>
       <a class="profile-icon" href="https://www.linkedin.com/in/beguem-balat/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)" title="LinkedIn">
         <svg viewBox="0 0 16 16" width="25" height="25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.521-1.248-1.342-1.248S2.43 3.225 2.43 3.934c0 .694.521 1.248 1.297 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.763-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169H6.25c.03.678 0 7.225 0 7.225h2.401z"/></svg>
+      </a>
+      <a class="profile-icon" href="https://x.com/begupengu" target="_blank" rel="noopener" aria-label="X profile (opens in a new tab)" title="X">
+        <svg viewBox="0 0 16 16" width="25" height="25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>
+      </a>
+      <a class="profile-icon" href="https://princ3ss0nlin3.substack.com/" target="_blank" rel="noopener" aria-label="Substack (opens in a new tab)" title="Substack">
+        <svg viewBox="0 0 16 16" width="25" height="25" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15 3.604H1v1.891h14v-1.89ZM1 7.208V16l7-3.926L15 16V7.208zM15 0H1v1.89h14z"/></svg>
       </a>
     </div>
   </section>
@@ -69,7 +83,7 @@
       <p>I&nbsp;am the person you could call to connect the dots together, or stress test your hottest takes with. I&nbsp;aspire to be a true polymath, fuelled by ADHD. I&nbsp;like chatting with people who I&nbsp;have minimal in common with and absorbing every experience I&nbsp;can rhizomatically.</p>
       <p>I&nbsp;get really particular about <a href="https://open.spotify.com/playlist/46ueUZvXYiFBLM4zzhYoOj" target="_blank" rel="noopener">tumblr-era music</a>, <a href="https://youtu.be/vcgXeophaaQ" target="_blank" rel="noopener">60s-70s NY art scene</a> and enjoy laughing at <a href="https://youtu.be/tRq6ObXRqrk" target="_blank" rel="noopener">horror movies</a>. I&nbsp;cherish those who have good <a href="https://youtu.be/_LvkM-Wp2iI" target="_blank" rel="noopener">“bad taste”</a>.</p>
       <p>Beware that I&nbsp;will bring up AI safety at socials, but I&nbsp;want you to care&nbsp;too!</p>
-      <p><button class="about-pop" type="button">pop the bubble</button></p>
+      <p><button class="about-pop" type="button">pop!</button></p>
     </div>
   </div>
 </dialog>
